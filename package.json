@@ -1,0 +1,10 @@
+{
+  "name": "unbreakable-file",
+  "version": "1.0.0",
+  "description": "Break a file into pieces, lose some, and mend the whole file from any few that are left. One script file.",
+  "main": "unbreakable.js",
+  "scripts": { "test": "node test/run.mjs", "deep": "node test/deep.mjs", "serve": "node tools/serve.mjs 4181" },
+  "license": "MIT",
+  "private": true,
+  "devDependencies": { "playwright-core": "^1.66.1" }
+}

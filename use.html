@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plug it in, Unbreakable File</title>
+<meta name="description" content="One script file. Break any file into pieces and mend it from any few of them.">
+<meta name="theme-color" content="#8f2d22">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+.head{padding:clamp(16px,5svh,60px) var(--side) clamp(50px,6vw,90px);max-width:1640px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px clamp(26px,5vw,90px);align-items:center}
+.head h1{font-size:clamp(70px,min(11.4vw,25svh),215px)}.head pre{padding:clamp(18px,2.2vw,34px);white-space:pre-wrap;overflow-wrap:anywhere}.head .go{margin-top:18px}
+.try{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px clamp(18px,2.4vw,40px);margin-top:44px}
+.try textarea{width:100%;height:30em;border:0;border-radius:0;padding:clamp(16px,2vw,30px);background:var(--glaze);color:var(--black);font:400 clamp(14px,1vw,17px)/1.65 Azeret,monospace;resize:vertical;tab-size:2}
+.try pre{padding:clamp(16px,2vw,30px);background:#2f2425;font-size:clamp(13px,.95vw,16px);line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;max-height:34em;overflow:auto}
+.row{display:flex;gap:18px;align-items:center;margin-top:20px}
+.verbs{margin-top:clamp(30px,4vw,56px)}.verbs div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:6px clamp(20px,4vw,70px);padding:20px 0;border-top:5px solid var(--black)}.verbs dd{min-width:0}.verbs dt{font-family:Azeret,monospace;font-size:.84em;overflow-wrap:anywhere}
+.lim{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,90px);margin-top:clamp(30px,4vw,56px)}.lim h3{margin-bottom:.6em}.lim li{margin:.7em 0;padding-left:1.4em;position:relative}.lim li::before{content:"";position:absolute;left:0;top:.38em;width:.62em;height:.62em;background:var(--yellow);transform:rotate(45deg)}
+.src{margin-top:26px;max-width:48em}.src summary{cursor:pointer;font-weight:600;min-height:48px;padding:10px 0}.src li{margin:.8em 0}
+@media (max-width:900px){.head,.try,.lim,.verbs div{grid-template-columns:minmax(0,1fr)}.head .go{width:100%}.head pre{font-size:clamp(11px,3vw,15px);padding:18px 14px}.try textarea{height:26em;font-size:16px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="./">Unbreakable File</a>
+  <nav aria-label="Pages"><a href="play.html">Playground</a><a href="test.html">Test it</a><a href="use.html" aria-current="page">Plug it in</a></nav>
+</header>
+<main>
+<section class="head"><h1>Plug it in.</h1><div>
+<pre class="sheet" id="paste" tabindex="0">&lt;script src="https://amogh-code.github.io/unbreakable-file/unbreakable.js"&gt;&lt;/script&gt;
+&lt;script type="module"&gt;
+  const { pieces } = await Unbreakable.smash('Meet at the old mango tree.', {
+    pieces: 5, lose: 3
+  });
+
+  const twoLeft = [pieces[4], pieces[1]];
+  const back = await Unbreakable.mend(twoLeft);
+  document.body.append(back.text());
+&lt;/script&gt;</pre><button class="go" id="copy">Copy</button></div></section>
+<div class="inlay"></div>
+
+<section class="black"><div class="wrap">
+  <h2>Change it and run it.</h2>
+  <div class="try"><label class="sr" for="code">Example code</label><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><pre id="out" tabindex="0" aria-live="polite">Press Run.</pre></div>
+  <div class="row"><button class="go" id="run" disabled>Run</button><button class="plain" id="reset">Start again</button></div>
+</div></section>
+
+<section class="yellow"><div class="wrap">
+  <h2>Five verbs.</h2>
+  <dl class="verbs">
+    <div><dt>smash(file, { pieces, lose })</dt><dd>Text, a File, a Blob or bytes go in. You get <code>pieces</code>, a list of bytes, and the file’s <code>id</code>. Any <code>lose</code> of them can go missing. Without numbers it makes 14 and can lose 6.</dd></div>
+    <div><dt>mend(pieces, { id })</dt><dd>Whatever is left, in any order, bent or not. You get <code>bytes</code>, <code>text()</code>, <code>blob()</code>, <code>name</code>, and a sentence in <code>say</code>. With <code>id</code> it accepts that file and no other.</dd></div>
+    <div><dt>look(pieces)</dt><dd>What have I got? For each file: which pieces came, which are damaged, and whether it can be mended.</dd></div>
+    <div><dt>refill(pieces)</dt><dd>Makes the lost pieces again, the same as before. <code>made</code> has their numbers.</dd></div>
+    <div><dt>text(piece)</dt><dd>A piece as plain letters, for a chat or a sheet of paper. <code>mend</code> reads it back.</dd></div>
+  </dl>
+  <p style="margin-top:26px;max-width:44em">Errors have a <code>code</code>: <code>too-few</code> (with <code>short</code>), <code>no-pieces</code>, <code>two-files</code>, <code>wrong-file</code>, <code>forged</code>, <code>bad-input</code>, <code>bad-number</code>. For big files add <code>onProgress</code>. They run in the background, so the page keeps moving.</p>
+</div></section>
+
+<section class="wrap" id="limits">
+  <h2>Before you rely on it.</h2>
+  <div class="lim">
+    <div><h3>Do this</h3><ul><li>Put the pieces in different places. Different drives, friends or companies.</li><li>Choose what you can lose first. 14 and 6 takes 1.75 times the space. 3 and 1 takes 1.5.</li><li>Look at them now and then, and refill what’s gone.</li><li>Keep the <code>id</code> somewhere else if somebody might swap the pieces.</li></ul></div>
+    <div><h3>Don’t use it for</h3><ul><li>Secrets. A thief can read a piece. Lock the file first, then break it.</li><li>Places that fail together, like folders on one laptop.</li><li>Your only backup, yet. It’s new, and nobody else has reviewed it.</li><li>Files over about 400 MB in a browser. The whole file has to fit in memory. <a href="https://github.com/Parchive/par2cmdline">par2</a> is made for that.</li><li>Tiny things in bulk. Each of 14 pieces carries about 450 bytes of labels.</li></ul></div>
+  </div>
+</section>
+<div class="inlay"></div>
+
+<section class="white"><div class="wrap">
+  <h2>Nothing here is new.</h2>
+  <p style="font-size:1.2em;margin-top:.8em;max-width:32em">Known technique, made easy to plug in. The pieces hold the same numbers as Backblaze’s and Go’s libraries would make.</p>
+  <details class="src"><summary>Where each part comes from</summary><ul>
+    <li><a href="https://doi.org/10.1137/0108018">Polynomial Codes over Certain Finite Fields</a>, Irving Reed and Gustave Solomon, 1960: the method.</li>
+    <li><a href="https://www.backblaze.com/blog/reed-solomon/">Backblaze open-sources Reed-Solomon</a>, Brian Beach, 2015: the table of numbers. They keep files as 17 pieces plus 3.</li>
+    <li><a href="https://github.com/klauspost/reedsolomon">klauspost/reedsolomon</a>: the Go library we compare with.</li>
+    <li><a href="https://www.backblaze.com/blog/backblaze-drive-stats-for-2025/">Backblaze Drive Stats for 2025</a>: 1.36% of drives failed that year.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction">Reed–Solomon error correction</a>: CDs, QR codes and Voyager.</li>
+    <li>The plates are from The Metropolitan Museum of Art, all public domain: <a href="https://www.metmuseum.org/art/collection/search/444878">Iznik flowers</a>, <a href="https://www.metmuseum.org/art/collection/search/447225">Iznik rider</a>, <a href="https://www.metmuseum.org/art/collection/search/208265">Delft</a>, <a href="https://www.metmuseum.org/art/collection/search/6236">Chinese export</a>, <a href="https://www.metmuseum.org/art/collection/search/5985">Mexican</a>.</li>
+  </ul></details>
+  <details class="src"><summary>In Node, and what’s in a piece</summary><p style="margin-top:8px">The same file works with <code>require</code> and <code>import</code>. It’s 29 KB, or 10 KB sent, with nothing else to install. A piece is a label, a short code for every block, the blocks, then the codes and the label again. That is how it knows which blocks are damaged, and why a piece cut in half still helps. Codes are SHA-256.</p></details>
+</div></section>
+</main>
+<div class="foot white"></div>
+<script src="unbreakable.js"></script>
+<script type="module" src="use.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

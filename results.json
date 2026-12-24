@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-24",
+ "command": "node test/deep.mjs",
+ "version": "1.0.0",
+ "speed": {
+  "smash10": 0.33,
+  "mend10": 0.2,
+  "space": 1.75,
+  "smash100": 2.87,
+  "mend100": 2.17
+ },
+ "ways": {
+  "ways": 217508,
+  "bad": 0
+ },
+ "harm": {
+  "files": 16406,
+  "could": 11371,
+  "mended": 11371,
+  "refused": 5035,
+  "wrong": 0,
+  "missed": 0
+ },
+ "forged": {
+  "sets": 19484,
+  "fakes": 82406,
+  "wrong": 0,
+  "missed": 0
+ },
+ "go": {
+  "sets": 1000,
+  "same": 1000,
+  "rebuilt": 1000
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Unbreakable File",
+  "words": "Erasure coding",
+  "line": "A file that survives losing pieces. Smash a museum plate, lose six bits and mend it.",
+  "section": "tools",
+  "wow": 2,
+  "play": "play.html",
+  "superpower": true,
+  "file": "unbreakable.js",
+  "what": [
+    "One script file that breaks any file into pieces, and makes it whole again from any few that are left.",
+    "It is for anyone who builds something that stores or sends files and can't count on every place to survive.",
+    "You learn it by smashing a dish from the 1500s. It also comes with its own attackers: 18 run in your browser, and the seven that work are shown too."
+  ],
+  "pictures": [
+    { "src": "shots/start.jpg", "say": "Hit it anywhere" },
+    { "src": "shots/broken.jpg", "say": "Six pieces gone for good" },
+    { "src": "shots/marker.jpg", "say": "Try to kill it with ink" },
+    { "src": "shots/yours.jpg", "say": "Break a file of your own" },
+    { "src": "shots/attacks.jpg", "say": "18 attacks, run live" }
+  ],
+  "use": [
+    "Tap the plate on the first page, flick six pieces off the floor, and mend it.",
+    "In the playground, try to kill a file with a black marker. Ruin as little as you can.",
+    "Break a file of your own, save the pieces in different places, and drop any eight back in."
+  ],
+  "built": [
+    "Three dots fix a curve. Put seven dots on it and any three still give you the same curve, so the lost dots can be worked out. A file is treated as the numbers that fix a curve, and the pieces are dots on it.",
+    "The arithmetic uses numbers that wrap round at 256, so everything stays a whole byte and nothing is ever rounded.",
+    "Every piece is cut into small blocks, each with its own short code. Damage costs one block, not the whole piece. That is why all fourteen pieces can be scratched and the file still comes back.",
+    "The squares in the playground are the real blocks of the real file, and the marker ruins the real bytes under it.",
+    "The hard part was pieces that arrive in a bad state: cut in half, with rubbish pushed into the middle, without labels, glued together, or forged. The file finds the good blocks in all of them."
+  ],
+  "stack": [
+    { "name": "JavaScript", "why": "the whole engine and the pages, with no libraries" },
+    { "name": "Canvas", "why": "cracks the plate where you hit it and moves the pieces" },
+    { "name": "Web Workers", "why": "big files are broken in the background, so the page keeps moving" },
+    { "name": "Go", "why": "a well-known library makes the same pieces in the tests, to compare" }
+  ],
+  "research": [
+    { "text": "The method: a message becomes points on a curve, and enough points bring it back.", "source": "Reed and Solomon, Polynomial Codes over Certain Finite Fields, 1960", "url": "https://doi.org/10.1137/0108018" },
+    { "text": "Backblaze keeps each file as 17 pieces plus 3 extra. We use the same table of numbers, so our pieces match other tools.", "source": "Backblaze, Reed-Solomon Erasure Coding Source Code, 2015", "url": "https://www.backblaze.com/blog/reed-solomon/" },
+    { "text": "1.36% of their hard drives failed in 2025. The copies-or-pieces slider shows what that ordinary bad luck does.", "source": "Backblaze Drive Stats for 2025", "url": "https://www.backblaze.com/blog/backblaze-drive-stats-for-2025/" },
+    { "text": "CDs, QR codes and the Voyager pictures use the same idea. A CD can fully repair a gap of about 2.5 mm.", "source": "Wikipedia, Reed-Solomon error correction", "url": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction" },
+    { "text": "The five plates are real, and in the public domain.", "source": "The Metropolitan Museum of Art, Dish, late 16th century", "url": "https://www.metmuseum.org/art/collection/search/444878" }
+  ],
+  "limits": [
+    "It hides nothing. Somebody who finds one piece can read part of the file.",
+    "If all the pieces are in one place, one accident takes them all.",
+    "The whole file has to fit in memory, about 400 MB in a browser.",
+    "It is new, and nobody else has reviewed it. Don't make it your only backup yet.",
+    "Tested in Chrome at laptop and phone sizes, and in Node. Not yet on real phones, Safari or Firefox."
+  ]
+}

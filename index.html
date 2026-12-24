@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unbreakable File</title>
+<meta name="description" content="Break a file into pieces, lose some, and get the whole file back. One script file for any website.">
+<meta property="og:title" content="Unbreakable File">
+<meta property="og:description" content="Smash the plate, lose six pieces, mend it. One script file for any website.">
+<meta property="og:image" content="https://amogh-code.github.io/unbreakable-file/shots/share.jpg">
+<meta name="theme-color" content="#8f2d22">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/modak.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="plates/iznik.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{position:relative;height:calc(100svh - 76px);min-height:560px;margin-top:-1px}
+.hero canvas{position:absolute;inset:-76px 0 0;width:100%;height:calc(100% + 76px);outline-offset:-8px}
+.hero canvas[data-over=hammer]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg transform='rotate(-35 22 22)' stroke='%231d1516' stroke-width='2'%3E%3Crect x='19' y='16' width='6' height='25' rx='2' fill='%23ebb84f'/%3E%3Crect x='9' y='5' width='26' height='12' rx='3' fill='%23f6f7f2'/%3E%3C/g%3E%3C/svg%3E") 12 10,pointer}
+.hero canvas[data-over=grab]{cursor:grab}
+.copy{position:absolute;left:var(--side);top:50%;transform:translateY(-54%);width:min(46vw,800px);pointer-events:none}
+.copy>*{pointer-events:auto}.copy h1,.copy .sub,.copy .facts,.copy .act{pointer-events:none}.copy .act>*{pointer-events:auto}
+.copy h1{font-size:clamp(70px,min(11.4vw,25svh),220px);line-height:.8;min-height:2.42em;display:flex;align-items:flex-end}
+.copy .sub{font-size:clamp(21px,1.7vw,29px);line-height:1.25;margin-top:.9em;min-height:2.5em;max-width:21em}
+.act{display:flex;flex-wrap:wrap;gap:14px;margin-top:1.1em;align-items:center}
+.facts{display:flex;gap:clamp(16px,2vw,34px);margin-top:1.5em;font-weight:600;font-size:.95em}
+.guess .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,30px);margin-top:44px;max-width:1100px}
+.guess .go{padding-inline:.1em;font-size:clamp(40px,6vw,96px);min-height:1.7em;padding-top:.45em}
+.guess .right{background:var(--glaze);box-shadow:inset 0 0 0 5px var(--glaze),inset 0 0 0 8px var(--cobalt);color:var(--cobalt)}.guess .wrong{opacity:.4}
+.told{font-size:1.35em;margin-top:34px;max-width:27em;min-height:4.4em}
+.curve{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:30px clamp(26px,5vw,90px);align-items:center}
+.curve canvas{width:100%;aspect-ratio:1.55;touch-action:manipulation;cursor:pointer}
+.curve p{font-size:1.25em;margin-top:1.1em;min-height:4.3em;max-width:20em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,80px);margin-top:44px}
+.fields canvas{width:100%;aspect-ratio:2.1;margin:18px 0 10px}
+.fields b{font:400 clamp(34px,4.2vw,72px)/1 Modak,sans-serif;display:block}
+.luck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 30px;align-items:center;margin-top:36px;max-width:900px;font-size:1.15em;font-weight:600}
+.luck output{font:400 clamp(34px,3vw,52px)/1 Modak,sans-serif;min-width:2.6em;text-align:right}
+.luck input{grid-column:1/-1}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:56px;background:none;cursor:grab;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:12px;background:currentColor}
+input[type=range]::-moz-range-track{height:12px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;margin-top:-17px;border-radius:50%;background:var(--glaze);border:8px solid var(--cobalt);box-shadow:0 5px 0 rgba(0,0,0,.3);transition:transform .3s var(--spring)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--glaze);border:8px solid var(--cobalt)}
+.take h2{font-size:clamp(56px,9.2vw,168px)}.take p{font-size:1.4em;margin-top:1em;max-width:23em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,46px);margin-top:clamp(34px,4vw,64px)}
+.steps a{display:block;text-decoration:none}.steps img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .45s var(--spring)}.steps a:hover img{transform:translateY(-6px) rotate(-.6deg)}.steps h3{margin-top:.75em}
+.know{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,100px)}.know h2{grid-column:1/-1}.know h3{margin-bottom:.5em}.know p{max-width:24em}
+.plug{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(26px,4vw,80px);align-items:center}
+.plug pre{padding:clamp(18px,2.4vw,38px)}.plug .go,.end .go{margin-top:38px}
+@media (max-width:900px) and (min-height:501px),(max-width:599px){
+  .hero{height:calc(100svh - 104px);min-height:500px}.hero canvas{inset:-104px 0 0;height:calc(100% + 104px)}
+  .copy{left:0;right:0;top:0;bottom:0;transform:none;width:auto;padding:0 var(--side) 84px;display:flex;flex-direction:column}
+  .copy h1{font-size:clamp(46px,min(16.5vw,10svh),130px);min-height:1.64em;margin-top:4px;align-items:flex-start;max-width:7em}.copy .sub{margin-top:.5em;font-size:clamp(18px,4.9vw,26px);min-height:2.5em}
+  .act{margin-top:auto;flex-wrap:nowrap}.act .go{flex:1;padding-inline:.6em;white-space:nowrap}.facts{margin-top:.8em;justify-content:space-between;gap:10px;font-size:16px}
+  .curve,.plug,.know{grid-template-columns:minmax(0,1fr)}.curve p{min-height:4.3em}
+  .steps{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--side));padding-inline:var(--side);scrollbar-width:none}
+  .steps li{scroll-snap-align:center}.steps img{aspect-ratio:3/4}
+}
+@media (max-width:560px){.fields canvas{aspect-ratio:1}.fields{gap:14px}}
+@media (min-width:600px) and (max-height:500px){.hero{min-height:270px;height:calc(100svh - 64px)}.copy{top:0;transform:none}.copy h1{font-size:44px;min-height:1.65em}.copy .sub{font-size:17px;margin-top:.4em;min-height:2.6em}.act{margin-top:6px}.act .go{min-height:46px;font-size:20px}.copy .facts{display:none}}
+@media (max-width:599px) and (max-height:700px),(max-width:900px) and (min-height:501px) and (max-height:700px){.copy h1{font-size:min(10.6vw,48px);min-height:.9em;max-width:none;white-space:nowrap}.copy .facts{display:none}}
+@media (min-width:901px) and (max-height:760px){.copy{transform:translateY(-60%)}.copy h1{font-size:min(11.4vw,20.5svh)}.copy .sub{margin-top:.6em}.facts{margin-top:.9em}}
+@media (max-width:599px) and (max-height:600px){.hero{min-height:430px;height:calc(100svh - 108px)}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="./" aria-current="page">Unbreakable File</a>
+  <nav aria-label="Pages"><a href="play.html">Playground</a><a href="test.html">Test it</a><a href="use.html">Plug it in</a></nav>
+</header>
+<main>
+<section class="hero">
+  <canvas id="floor" tabindex="0" role="img" aria-label="A 430 year old dish on a red floor. Press Enter to smash it."></canvas>
+  <div class="copy">
+    <h1 id="big" aria-live="polite">Smash the plate.</h1>
+    <p class="sub" id="sub">It’s from the late 1500s, and it’s a real file. Hit it anywhere.</p>
+    <div class="act"><button class="go" id="do" hidden></button><a class="go" id="start" href="play.html">Start</a></div>
+    <ul class="facts"><li>3 minutes</li><li>Phone or laptop</li><li>Free, one file</li></ul>
+  </div>
+</section>
+<div class="inlay"></div>
+
+<section class="black"><div class="wrap guess">
+  <h2>14 pieces. How many can you lose?</h2>
+  <div class="picks" id="picks"><button class="go">1</button><button class="go">3</button><button class="go" data-right>6</button></div>
+  <p class="told" id="told" aria-live="polite"></p>
+</div></section>
+
+<section class="wrap curve">
+  <div><h2>The trick is a curve.</h2><p id="says" aria-live="polite">Three dots fix this curve. We put seven on it. Tap dots to lose them.</p><button class="plain" id="dots" hidden>Put them back</button></div>
+  <canvas id="curve" tabindex="0" role="img" aria-label="A curve through seven dots. Press 1 to 7 to lose a dot."></canvas>
+</section>
+
+<section class="yellow"><div class="wrap">
+  <h2>Copies, or pieces?</h2>
+  <div class="fields">
+    <div><h3>Two copies</h3><p>2 times the space</p><canvas id="copies" role="img" aria-label="400 files kept as two copies"></canvas><b id="ncopies"></b><span>of 400 files lost</span></div>
+    <div><h3>14 pieces, any 8</h3><p>1.75 times the space</p><canvas id="pieces" role="img" aria-label="400 files kept as fourteen pieces"></canvas><b id="npieces"></b><span>of 400 files lost</span></div>
+  </div>
+  <div class="luck"><label for="luck">Chance that each place is destroyed</label><output id="pc" for="luck"></output><input type="range" id="luck" min="0" max="60" value="15"></div>
+  <p id="verdict" style="font-size:1.2em;min-height:3em;max-width:30em" aria-live="polite"></p>
+</div></section>
+
+<section class="wrap take">
+  <h2>A copy bets on one survivor. Pieces don’t care who survives.</h2>
+  <p>Less space than two copies, and six places can burn.</p>
+</section>
+<div class="inlay"></div>
+
+<section class="black"><div class="wrap">
+  <h2>Go on, break something.</h2>
+  <ol class="steps">
+    <li><a href="play.html#smash"><picture><source media="(max-width:900px)" srcset="shots/1-p.webp"><img src="shots/1.webp" alt="A plate in fourteen pieces, six of them swept away" loading="lazy" width="800" height="600"></picture><h3>Lose pieces of a museum plate.</h3></a></li>
+    <li><a href="play.html#beat"><picture><source media="(max-width:900px)" srcset="shots/2-p.webp"><img src="shots/2.webp" alt="Black marker scribbled over the pieces" loading="lazy" width="800" height="600"></picture><h3>Kill it with a marker.</h3></a></li>
+    <li><a href="play.html#yours"><picture><source media="(max-width:900px)" srcset="shots/3-p.webp"><img src="shots/3.webp" alt="A visitor’s own file, broken into pieces to save" loading="lazy" width="800" height="600"></picture><h3>Break a file of your own.</h3></a></li>
+  </ol>
+</div></section>
+
+<section class="white"><div class="wrap know">
+  <h2>We attacked it 18 ways. Seven worked.</h2>
+  <div><h3>It survives</h3><p>Any six pieces gone. Scratches on all fourteen. Pieces sawn in half, mixed up, glued together, without labels, or forged.</p></div>
+  <div><h3>It can’t survive</h3><p>A seventh lost piece. One fire, if all the pieces were in one folder. And it hides nothing: a thief can read a piece.</p><p><a href="test.html" style="display:inline-block;padding:12px 0">Run all 18 yourself</a></p></div>
+</div></section>
+
+<section class="wrap plug">
+  <div><h2>One file.<br>Any website.</h2><a class="go" href="use.html">Plug it in</a></div>
+  <pre class="sheet" tabindex="0"><code>const { pieces } = await Unbreakable.smash(photo, {
+  pieces: 14, lose: 6
+});
+
+// weeks later, with any 8 of them
+const back = await Unbreakable.mend(whatIsLeft);
+
+image.src = URL.createObjectURL(back.blob());</code></pre>
+</section>
+<div class="inlay"></div>
+
+<section class="black"><div class="wrap end">
+  <now-you-know>
+    <p>Irving Reed and Gustave Solomon published this in 1960. A music CD uses it to play through a scratch about 2.5 mm long.</p>
+    <p>Voyager used it to send pictures home from the outer planets.</p>
+    <p>Put your thumb over a corner of a QR code. It often still scans, for the same reason.</p>
+  </now-you-know>
+  <a class="go" href="play.html">Start</a>
+</div></section>
+</main>
+<div class="foot black"></div>
+<script src="unbreakable.js"></script>
+<script type="module" src="index.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>
